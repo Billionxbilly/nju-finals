@@ -598,6 +598,194 @@ body.mode-iframe .hub-viewport { top: var(--dock-h); }
 .door-more button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .door-more .subject-warn { color: var(--mid); font-weight: 500; }
 
+/* ===== Exam Timeline ===== */
+.timeline-sec {
+  margin: 26px 0 0; padding: 24px 26px; border-radius: 22px;
+  background: var(--lg-fill); border: 1px solid var(--lg-edge);
+  backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-shadow), var(--lg-inner);
+}
+.tl-head {
+  display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tl-head h2 {
+  margin: 0; font-size: 20px; font-weight: 700; color: var(--primary);
+  letter-spacing: -.02em;
+}
+.tl-term {
+  display: inline-flex; align-items: center; font-size: 11.2px; font-weight: 650;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(106, 0, 95, .10); color: #6A005F;
+  border: 1px solid rgba(106, 0, 95, .22);
+  white-space: nowrap;
+}
+[data-theme="dark"] .tl-term {
+  background: rgba(192, 132, 252, .16); color: #E9D5FF;
+  border-color: rgba(192, 132, 252, .32);
+}
+.tl-next {
+  margin-left: auto; font-size: 12px; font-weight: 650;
+  padding: 5px 13px; border-radius: 999px;
+  background: var(--indigo-50); color: var(--primary);
+  border: 1px solid var(--indigo-100);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tl-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+.tl-node {
+  display: flex; flex-direction: column; min-width: 0;
+}
+.tl-axis {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px; min-height: 24px;
+}
+.tl-dot {
+  width: 11px; height: 11px; border-radius: 50%; flex: none;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--indigo-50);
+}
+.tl-node.is-next .tl-dot {
+  background: #0E419C;
+  animation: tlPulse 2s ease-in-out infinite;
+}
+[data-theme="dark"] .tl-node.is-next .tl-dot { background: #60A5FA; }
+.tl-node.is-done .tl-dot {
+  background: var(--ok);
+  box-shadow: 0 0 0 4px var(--ok-bg);
+}
+@keyframes tlPulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(14, 65, 156, .20); }
+  50% { box-shadow: 0 0 0 8px rgba(14, 65, 156, .06); }
+}
+.tl-date {
+  font-size: 13.5px; font-weight: 700; color: var(--text);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tl-cd {
+  margin-left: auto; font-size: 11px; font-weight: 650;
+  padding: 2px 9px; border-radius: 999px;
+  background: var(--indigo-50); color: var(--primary);
+  border: 1px solid var(--indigo-100);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tl-node.is-next .tl-cd {
+  background: var(--grad); color: #fff; border-color: transparent;
+  box-shadow: 0 4px 12px -4px rgba(14, 65, 156, .42);
+}
+.tl-node.is-urgent .tl-cd {
+  background: var(--mid-bg); color: var(--mid); border-color: var(--mid-border);
+}
+.tl-node.is-done .tl-cd {
+  background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border);
+}
+.tl-card {
+  width: 100%; flex: 1; text-align: left;
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 15px 16px; border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--card-bg-soft); color: var(--text);
+  cursor: pointer; font-family: var(--font);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s;
+}
+.tl-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--indigo-100);
+  box-shadow: var(--shadow-soft);
+}
+.tl-node.is-next .tl-card {
+  border-color: rgba(14, 65, 156, .48);
+  box-shadow: 0 10px 26px -14px rgba(14, 65, 156, .34), inset 0 1px 0 rgba(255,255,255,.8);
+}
+[data-theme="dark"] .tl-node.is-next .tl-card {
+  border-color: rgba(96, 165, 250, .55);
+  box-shadow: 0 12px 28px -16px rgba(37, 99, 235, .55);
+}
+.tl-node.is-done .tl-card { opacity: .78; }
+.tl-top {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.tl-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.6px; font-weight: 600;
+  padding: 2px 7px; border-radius: 6px;
+  background: var(--slate-50); color: var(--muted);
+  border: 1px solid var(--border-soft);
+}
+.tl-name {
+  font-size: 16px; font-weight: 700; color: var(--primary); letter-spacing: -.01em;
+}
+.tl-pct {
+  margin-left: auto; font-size: 11px; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--indigo-50); color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.tl-meta {
+  display: flex; flex-direction: column; gap: 5px;
+  font-size: 12.6px; color: var(--slate-700);
+}
+.tl-meta-row {
+  display: flex; align-items: center; gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.tl-meta-row svg {
+  width: 14px; height: 14px; flex: none;
+  fill: none; stroke: var(--muted); stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.tl-foot {
+  margin-top: auto; padding-top: 9px;
+  border-top: 1px dashed var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11.2px;
+}
+.tl-tip {
+  color: var(--mid); font-weight: 600;
+  background: var(--mid-bg); border: 1px solid var(--mid-border);
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.tl-go { color: var(--primary); font-weight: 600; white-space: nowrap; }
+.tl-bridge {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; padding: 0 2px; padding-top: 26px;
+}
+.tl-gap {
+  display: inline-flex; flex-direction: column; align-items: center;
+  padding: 4px 9px; border-radius: 10px;
+  font-size: 10.6px; font-weight: 700; line-height: 1.3;
+  white-space: nowrap; text-align: center;
+}
+.tl-gap small { font-size: 9.6px; font-weight: 500; opacity: .88; }
+.tl-gap.tight {
+  background: var(--mid-bg); color: var(--mid); border: 1px solid var(--mid-border);
+}
+.tl-gap.ok {
+  background: var(--indigo-50); color: var(--primary); border: 1px solid var(--indigo-100);
+}
+.tl-arrow { color: var(--muted); font-size: 14px; line-height: 1; font-weight: 700; }
+.tl-footnote {
+  margin-top: 12px; font-size: 11.4px; color: var(--muted);
+  display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+@media (max-width: 960px) {
+  .tl-next { margin-left: 0; }
+  .tl-track {
+    grid-template-columns: 1fr; gap: 8px;
+    padding-left: 14px; border-left: 2px solid var(--indigo-100);
+  }
+  .tl-bridge {
+    flex-direction: row; justify-content: flex-start;
+    padding: 2px 0;
+  }
+  .tl-gap { flex-direction: row; gap: 6px; }
+  .tl-arrow { display: none; }
+}
+
 /* ===== Training Dashboard ===== */
 .dash {
   margin: 30px 0 0; padding: 26px; border-radius: 22px;
@@ -1164,17 +1352,31 @@ mark.hub-hl { background: #FDE047; color: #0F172A; padding: 0; border-radius: 2p
         </div>
       </section>
 
+      <!-- Exam Timeline -->
+      <section class="timeline-sec" id="examTimeline" aria-labelledby="tlTitle">
+        <div class="tl-head">
+          <h2 id="tlTitle">期末考试时间轴</h2>
+          <span class="tl-term">2026–2027学年 第1学期</span>
+          <span class="tl-next" id="tlNextPill">正在计算倒计时…</span>
+        </div>
+        <div class="tl-track" id="examTimelineTrack"></div>
+        <div class="tl-footnote">
+          <span>点击任意考场卡片直达该科复习平台 · 考场信息以教务系统最新通知为准</span>
+          <span>如与课表不一致，请反馈至 njujw.nju.edu.cn</span>
+        </div>
+      </section>
+
       <!-- Training Dashboard -->
       <section class="dash rv" id="dashboard">
         <div class="dashh">
           <h2>复习仪表盘</h2>
           <p>与三门课原进度键实时双向同步。点击左侧任意模块行可直达对应章节。</p>
           <label class="goal-date">目标考试日 <input type="date" id="targetDate"></label>
-          <span class="t57" id="t57">尚未设置</span>
+          <span class="t57" id="t57">计算中…</span>
         </div>
 
         <div class="dashgrid">
-          <div class="dstat"><b id="dIntl">0</b><span>国际金融 · 已掌握</span><i id="dIntlSub">/ 22 核心卡 · 闪卡 0/36</i></div>
+          <div class="dstat"><b id="dIntl">0</b><span>国际金融 · 已掌握</span><i id="dIntlSub">/ 22 核心卡 · 闪卡 0/48</i></div>
           <div class="dstat"><b id="dEcon">0</b><span>计量经济学 · 已掌握</span><i id="dEconSub">/ 88 项章节与闪卡</i></div>
           <div class="dstat"><b id="dFin">0</b><span>金融经济学 · 已掌握</span><i id="dFinSub">/ 23 项模块定理 · 名解 0/51</i></div>
           <div class="dstat"><b id="dErr">0</b><span>待回炉错题</span><i>跨科 71 题自动记录错题本</i></div>
@@ -1938,10 +2140,125 @@ function updateAllProgress() {
       </button>`;
     }).join('');
   }
+  renderExamTimeline({ intl: intlPct, econ: econPct, fin: finPct });
   renderDueList();
   updateWrongCountUI();
   paintCountdown();
 }
+
+const EXAM_TIMELINE = [
+  {
+    course: 'intl', code: '09060590', name: '国际金融',
+    date: '2026-12-31', weekday: '星期四', time: '10:30–12:30', room: '仙I-101',
+    start: '2026-12-31T10:30:00+08:00', end: '2026-12-31T12:30:00+08:00',
+    tip: '务必带计算器', gapAfter: '仅隔 2 天', gapSub: '背靠背', gapKind: 'tight'
+  },
+  {
+    course: 'econ', code: '09000060', name: '计量经济学',
+    date: '2027-01-02', weekday: '星期六', time: '10:30–12:30', room: '仙I-102',
+    start: '2027-01-02T10:30:00+08:00', end: '2027-01-02T12:30:00+08:00',
+    tip: '务必带计算器', gapAfter: '间隔 8 天', gapSub: '专攻期', gapKind: 'ok'
+  },
+  {
+    course: 'fin', code: '09060040', name: '金融经济学',
+    date: '2027-01-10', weekday: '星期日', time: '14:00–16:00', room: '仙I-104',
+    start: '2027-01-10T14:00:00+08:00', end: '2027-01-10T16:00:00+08:00',
+    tip: '带计算器 · 不调分', gapAfter: '', gapSub: '', gapKind: ''
+  }
+];
+let _lastPctMap = { intl: 0, econ: 0, fin: 0 };
+
+function renderExamTimeline(pctMap) {
+  if (pctMap) _lastPctMap = Object.assign({}, _lastPctMap, pctMap);
+  const track = document.getElementById('examTimelineTrack');
+  const nextPill = document.getElementById('tlNextPill');
+  if (!track) return;
+
+  const now = Date.now();
+  let nextIdx = -1;
+  const states = EXAM_TIMELINE.map((ex, i) => {
+    const stMs = new Date(ex.start).getTime();
+    const enMs = new Date(ex.end).getTime();
+    let status = 'upcoming';
+    if (now > enMs) status = 'done';
+    else if (now >= stMs) status = 'live';
+    if (status !== 'done' && nextIdx === -1) nextIdx = i;
+    return { ex, stMs, enMs, status };
+  });
+
+  function fmtCd(stMs, enMs, status) {
+    if (status === 'done') return '✓ 已考完';
+    if (status === 'live') return '考试进行中';
+    const diff = stMs - now;
+    const totalMins = Math.max(1, Math.ceil(diff / 60000));
+    const days = Math.floor(totalMins / 1440);
+    const hrs = Math.floor((totalMins % 1440) / 60);
+    const mins = totalMins % 60;
+    if (days >= 1) return `还有 ${days} 天 ${hrs} 时`;
+    return `还有 ${hrs} 时 ${mins} 分`;
+  }
+
+  if (nextPill) {
+    if (nextIdx === -1) {
+      nextPill.textContent = '本学期三场考试已全部完成';
+    } else {
+      const cur = states[nextIdx];
+      const md = cur.ex.date.slice(5).replace('-', '/');
+      nextPill.textContent = `下一场：${cur.ex.name}（${md}）· ${fmtCd(cur.stMs, cur.enMs, cur.status)}`;
+    }
+  }
+
+  const clockSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3.2 2"/></svg>';
+  const pinSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>';
+
+  const parts = [];
+  states.forEach((it, idx) => {
+    const { ex, stMs, enMs, status } = it;
+    const isNext = idx === nextIdx;
+    const daysLeft = Math.floor((stMs - now) / 86400000);
+    const isUrgent = status === 'upcoming' && daysLeft <= 3;
+    const cls = ['tl-node'];
+    if (status === 'done') cls.push('is-done');
+    if (isNext) cls.push('is-next');
+    if (isUrgent && !isNext) cls.push('is-urgent');
+    const pct = _lastPctMap[ex.course] || 0;
+
+    parts.push(`
+      <div class="${cls.join(' ')}">
+        <div class="tl-axis">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">${ex.date}</span>
+          <span class="tl-cd">${fmtCd(stMs, enMs, status)}</span>
+        </div>
+        <button type="button" class="tl-card" onclick="switchView('${ex.course}')">
+          <div class="tl-top">
+            <span class="tl-code">${ex.code}</span>
+            <span class="tl-name">${ex.name}</span>
+            <span class="tl-pct">进度 ${pct}%</span>
+          </div>
+          <div class="tl-meta">
+            <div class="tl-meta-row">${clockSvg}<span>${ex.time}（${ex.weekday}）</span></div>
+            <div class="tl-meta-row">${pinSvg}<span>${ex.room}</span></div>
+          </div>
+          <div class="tl-foot">
+            <span class="tl-tip">${ex.tip}</span>
+            <span class="tl-go">进入冲刺 →</span>
+          </div>
+        </button>
+      </div>
+    `);
+    if (ex.gapAfter) {
+      parts.push(`
+        <div class="tl-bridge" aria-hidden="true">
+          <span class="tl-gap ${ex.gapKind}"><span>${ex.gapAfter}</span><small>${ex.gapSub}</small></span>
+          <span class="tl-arrow">→</span>
+        </div>
+      `);
+    }
+  });
+  track.innerHTML = parts.join('');
+}
+setInterval(() => renderExamTimeline(), 60000);
 
 function renderDueList() {
   const dl = document.getElementById('dueList');
@@ -1968,7 +2285,14 @@ function paintCountdown() {
   const el = document.getElementById('t57');
   if (!el) return;
   const d = hubState.targetDate;
-  if (!d) { el.textContent = '尚未设置'; return; }
+  if (!d) {
+    const now = Date.now();
+    const upcoming = EXAM_TIMELINE.find(ex => new Date(ex.end).getTime() >= now);
+    if (!upcoming) { el.textContent = '三场考试已结束'; return; }
+    const days = Math.max(0, Math.ceil((new Date(upcoming.start).getTime() - now) / 86400000));
+    el.textContent = `下一场：${upcoming.name} · 距开考 ${days} 天`;
+    return;
+  }
   const days = Math.ceil((new Date(d + 'T00:00:00+08:00').getTime() - Date.now()) / 86400000);
   el.textContent = days >= 0 ? `距考试 ${days} 天` : '已过目标日期';
 }
