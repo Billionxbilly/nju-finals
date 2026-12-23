@@ -598,21 +598,21 @@ body.mode-iframe .hub-viewport { top: var(--dock-h); }
 .door-more button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .door-more .subject-warn { color: var(--mid); font-weight: 500; }
 
-/* ===== Compact Hero Card Exam Timeline ===== */
+/* ===== Compact Hero Card Exam Timeline + Pulsing Number Line ===== */
 .isocard.tl-iso {
-  padding: 20px 22px;
+  padding: 17px 19px 15px;
 }
 .tl-iso-head {
-  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
-  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 10px;
 }
 .tl-iso-title {
-  margin: 0; font-size: 16.5px; font-weight: 700; color: var(--primary);
+  margin: 0; font-size: 16px; font-weight: 700; color: var(--primary);
   letter-spacing: -.015em; white-space: nowrap;
 }
 .tl-term {
-  display: inline-flex; align-items: center; font-size: 10.4px; font-weight: 650;
-  padding: 2px 8px; border-radius: 999px;
+  display: inline-flex; align-items: center; font-size: 10px; font-weight: 650;
+  padding: 2px 7.5px; border-radius: 999px;
   background: rgba(106, 0, 95, .10); color: #6A005F;
   border: 1px solid rgba(106, 0, 95, .22);
   white-space: nowrap;
@@ -622,48 +622,163 @@ body.mode-iframe .hub-viewport { top: var(--dock-h); }
   border-color: rgba(192, 132, 252, .32);
 }
 .tl-next {
-  margin-left: auto; font-size: 10.8px; font-weight: 650;
+  margin-left: auto; font-size: 10.6px; font-weight: 700;
   padding: 2.5px 9px; border-radius: 999px;
-  background: var(--indigo-50); color: var(--primary);
-  border: 1px solid var(--indigo-100);
+  background: var(--grad); color: #fff;
+  box-shadow: 0 4px 12px -4px rgba(14, 65, 156, .45);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.tl-vtrack {
-  position: relative; display: flex; flex-direction: column;
-  gap: 6px; padding-left: 16px; margin: 0 0 12px;
-}
-.tl-vtrack::before {
-  content: ""; position: absolute; left: 4px; top: 16px; bottom: 16px; width: 2px;
-  background: linear-gradient(180deg, var(--primary) 0%, var(--indigo-100) 100%);
-  border-radius: 2px; opacity: .55;
-}
-.tl-vitem {
+
+/* Horizontal 3-node Time Number Line with Dynamic Pulsing Progress */
+.tl-nl {
   position: relative;
+  margin: 2px 0 11px;
+  padding: 18px 8px 18px;
+  border-radius: 13px;
+  background: var(--card-bg-soft);
+  border: 1px solid var(--border-soft);
 }
-.tl-vitem .tl-dot {
-  position: absolute; left: -16px; top: 15px;
-  width: 10px; height: 10px; border-radius: 50%;
-  background: var(--primary);
-  box-shadow: 0 0 0 3.5px var(--indigo-50);
-  z-index: 2;
+.tl-nl-track {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  margin: 0 10px;
 }
-.tl-vitem.is-next .tl-dot {
-  background: #0E419C;
-  animation: tlPulse 2s ease-in-out infinite;
+.tl-nl-rail {
+  position: absolute; inset: 0;
+  border-radius: 999px;
+  background: rgba(14, 65, 156, .12);
+  box-shadow: inset 0 1px 2px rgba(14, 65, 156, .16);
 }
-[data-theme="dark"] .tl-vitem.is-next .tl-dot { background: #60A5FA; }
-.tl-vitem.is-done .tl-dot {
-  background: var(--ok);
-  box-shadow: 0 0 0 3.5px var(--ok-bg);
+[data-theme="dark"] .tl-nl-rail {
+  background: rgba(148, 163, 184, .18);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35);
 }
-@keyframes tlPulse {
-  0%, 100% { box-shadow: 0 0 0 3.5px rgba(14, 65, 156, .20); }
+.tl-nl-fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0E419C 0%, #2563EB 60%, #60A5FA 100%);
+  box-shadow: 0 0 12px rgba(37, 99, 235, .42);
+  overflow: hidden;
+  transition: width .7s var(--ease);
+}
+[data-theme="dark"] .tl-nl-fill {
+  background: linear-gradient(90deg, #1D4ED8 0%, #3B82F6 55%, #93C5FD 100%);
+  box-shadow: 0 0 14px rgba(96, 165, 250, .52);
+}
+.tl-nl-shimmer {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,.58) 50%,
+    rgba(255,255,255,0) 100%);
+  transform: translateX(-100%);
+  animation: nlSweep 2.1s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+@keyframes nlSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(140%); }
+}
+.tl-nl-head {
+  position: absolute; top: 50%;
+  width: 11px; height: 11px; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 2.5px solid #2563EB;
+  box-shadow: 0 0 0 0 rgba(37, 99, 235, .55), 0 0 10px rgba(59, 130, 246, .75);
+  z-index: 4;
+  pointer-events: none;
+  animation: nlBeacon 1.75s ease-out infinite;
+  transition: left .7s var(--ease);
+}
+[data-theme="dark"] .tl-nl-head {
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 0 rgba(96, 165, 250, .62), 0 0 12px rgba(147, 197, 253, .85);
+}
+@keyframes nlBeacon {
+  0%   { box-shadow: 0 0 0 0 rgba(37, 99, 235, .55), 0 0 8px rgba(59, 130, 246, .7); }
+  70%  { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0), 0 0 14px rgba(59, 130, 246, .35); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0), 0 0 8px rgba(59, 130, 246, .7); }
+}
+.tl-nl-start {
+  position: absolute; left: 0; top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center;
+  pointer-events: none; z-index: 2;
+}
+.tl-nl-start::before {
+  content: ""; width: 5px; height: 11px; border-radius: 3px;
+  background: var(--primary); opacity: .7;
+}
+.tl-nl-start span {
+  position: absolute; top: 14px;
+  font-size: 9px; font-weight: 600; color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+  transform: translateX(35%);
+}
+.tl-nl-node {
+  position: absolute; top: 50%;
+  transform: translate(-50%, -50%);
+  border: 0; background: transparent; padding: 0;
+  cursor: pointer; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px;
+  font-family: var(--font);
+}
+.tl-nl-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--surface);
+  border: 2.5px solid var(--primary);
+  box-shadow: 0 2px 6px rgba(14, 65, 156, .22);
+  transition: transform .18s var(--ease), background .18s;
+}
+.tl-nl-node:hover .tl-nl-dot { transform: scale(1.22); }
+.tl-nl-node.is-next .tl-nl-dot {
+  background: #0E419C; border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(14, 65, 156, .24);
+  animation: tlNodePulse 2s ease-in-out infinite;
+}
+[data-theme="dark"] .tl-nl-node.is-next .tl-nl-dot {
+  background: #60A5FA; border-color: #0F172A;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, .30);
+}
+@keyframes tlNodePulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(14, 65, 156, .26); }
   50% { box-shadow: 0 0 0 7px rgba(14, 65, 156, .06); }
 }
+.tl-nl-node.is-done .tl-nl-dot {
+  background: var(--ok); border-color: #fff;
+  box-shadow: 0 0 0 2.5px var(--ok-bg);
+}
+.tl-nl-d {
+  position: absolute; bottom: 21px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 10.6px; font-weight: 800; color: var(--slate-700);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+  letter-spacing: -.01em;
+}
+.tl-nl-node.is-next .tl-nl-d { color: var(--primary); }
+.tl-nl-node.is-done .tl-nl-d { color: var(--ok); }
+.tl-nl-l {
+  position: absolute; top: 21px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px; font-weight: 650; color: var(--muted);
+  white-space: nowrap;
+}
+.tl-nl-node.is-next .tl-nl-l { color: var(--primary); font-weight: 750; }
+.tl-nl-node.is-done .tl-nl-l { color: var(--ok); }
+
+/* Prominent Exam Cards with Date Tile + Countdown Pill */
+.tl-list {
+  display: flex; flex-direction: column; gap: 5px;
+  margin: 0 0 9px;
+}
+.tl-vitem { position: relative; }
 .tl-vbtn {
   width: 100%; text-align: left;
-  display: flex; flex-direction: column; gap: 4px;
-  padding: 9px 11px; border-radius: 12px;
+  display: grid; grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center; gap: 10px;
+  padding: 7px 9px; border-radius: 13px;
   border: 1px solid var(--border-soft);
   background: var(--card-bg-soft); color: var(--text);
   cursor: pointer; font-family: var(--font);
@@ -675,60 +790,96 @@ body.mode-iframe .hub-viewport { top: var(--dock-h); }
   box-shadow: var(--shadow-soft);
 }
 .tl-vitem.is-next .tl-vbtn {
-  border-color: rgba(14, 65, 156, .45);
+  border-color: rgba(14, 65, 156, .48);
   background: var(--surface);
-  box-shadow: 0 8px 20px -14px rgba(14, 65, 156, .35);
+  box-shadow: 0 10px 22px -14px rgba(14, 65, 156, .38);
 }
 [data-theme="dark"] .tl-vitem.is-next .tl-vbtn {
-  border-color: rgba(96, 165, 250, .52);
-  background: rgba(24, 38, 66, .88);
+  border-color: rgba(96, 165, 250, .55);
+  background: rgba(24, 38, 66, .90);
 }
 .tl-vitem.is-done .tl-vbtn { opacity: .72; }
+
+.tl-date-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 10px; padding: 3.5px 2px 3px;
+  background: var(--indigo-50);
+  border: 1px solid var(--indigo-100);
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.tl-vitem.is-next .tl-date-tile {
+  background: var(--grad); border-color: transparent; color: #fff;
+  box-shadow: 0 5px 12px -4px rgba(14, 65, 156, .45);
+}
+.tl-vitem.is-done .tl-date-tile {
+  background: var(--ok-bg); border-color: rgba(16, 185, 129, .28); color: var(--ok);
+}
+.tl-dt-m { font-size: 9px; font-weight: 700; opacity: .88; letter-spacing: .02em; }
+.tl-dt-d { font-size: 20px; font-weight: 800; letter-spacing: -.04em; line-height: 1.08; }
+.tl-dt-w { font-size: 8.8px; font-weight: 600; opacity: .82; margin-top: 1px; }
+
+.tl-mid {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+}
 .tl-r1 {
-  display: flex; align-items: center; gap: 6px; min-width: 0;
+  display: flex; align-items: center; gap: 5px; min-width: 0;
 }
 .tl-r1 .tl-name {
-  font-size: 13.8px; font-weight: 700; color: var(--primary);
+  font-size: 14px; font-weight: 750; color: var(--primary);
   white-space: nowrap;
-}
-.tl-r1 .tl-date {
-  font-size: 11.4px; font-weight: 600; color: var(--slate-700);
-  font-variant-numeric: tabular-nums; white-space: nowrap;
-}
-.tl-r1 .tl-cd {
-  margin-left: auto; font-size: 10.4px; font-weight: 650;
-  padding: 2px 7px; border-radius: 999px;
-  background: var(--indigo-50); color: var(--primary);
-  font-variant-numeric: tabular-nums; white-space: nowrap;
-}
-.tl-vitem.is-next .tl-cd {
-  background: var(--grad); color: #fff;
-}
-.tl-vitem.is-done .tl-cd {
-  background: var(--ok-bg); color: var(--ok);
-}
-.tl-r2 {
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-  font-size: 11.1px; color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .tl-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 10px; padding: 1px 5px; border-radius: 5px;
+  font-size: 9.5px; padding: 1px 4.5px; border-radius: 4px;
   background: var(--slate-50); color: var(--muted);
   border: 1px solid var(--border-soft);
+  white-space: nowrap;
+}
+.tl-r2 {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  font-size: 10.6px; color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .tl-room { font-weight: 650; color: var(--slate-700); }
-.tl-pct { margin-left: auto; font-size: 10.5px; font-weight: 700; color: var(--primary); }
+.tl-pct { font-size: 10px; font-weight: 700; color: var(--primary); }
+
+.tl-cd-pill {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 62px; padding: 4px 8px; border-radius: 10px;
+  background: var(--indigo-50);
+  border: 1px solid var(--indigo-100);
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.08;
+  white-space: nowrap;
+}
+.tl-vitem.is-next .tl-cd-pill {
+  background: var(--grad); border-color: transparent; color: #fff;
+  box-shadow: 0 5px 14px -4px rgba(14, 65, 156, .48);
+}
+.tl-vitem.is-done .tl-cd-pill {
+  background: var(--ok-bg); border-color: rgba(16, 185, 129, .28); color: var(--ok);
+}
+.tl-cd-top { font-size: 8.6px; font-weight: 650; opacity: .82; letter-spacing: .04em; }
+.tl-cd-num { font-size: 16.5px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.tl-cd-num small { font-size: 10px; font-weight: 700; margin-left: 1px; opacity: .92; }
+.tl-cd-sub { font-size: 8.8px; font-weight: 600; opacity: .85; margin-top: 1px; }
+
 .tl-vgap {
   display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
-  margin: -1px 0 -1px 2px; padding: 1.5px 8px; border-radius: 999px;
-  font-size: 10px; font-weight: 650;
+  margin: -2px 0 -2px 10px; padding: 1px 8px; border-radius: 999px;
+  font-size: 9.6px; font-weight: 650;
 }
 .tl-vgap.tight {
   background: var(--mid-bg); color: var(--mid); border: 1px solid var(--mid-border);
 }
 .tl-vgap.ok {
   background: var(--indigo-50); color: var(--primary); border: 1px solid var(--indigo-100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-nl-shimmer, .tl-nl-head, .tl-nl-node.is-next .tl-nl-dot { animation: none !important; }
 }
 
 /* ===== Training Dashboard ===== */
@@ -1208,7 +1359,8 @@ mark.hub-hl { background: #FDE047; color: #0F172A; padding: 0; border-radius: 2p
               <span class="tl-term">2026–2027 第1学期</span>
               <span class="tl-next" id="tlNextPill">计算中…</span>
             </div>
-            <div class="tl-vtrack" id="examTimelineTrack"></div>
+            <div class="tl-nl" id="examNumLine" aria-label="考试进度时间数轴"></div>
+            <div class="tl-list" id="examTimelineTrack"></div>
             <div class="progressbar" style="margin-top:4px;"><i id="heroProgFill"></i></div>
             <p class="muted2" id="pcap" style="margin:6px 0 0;">正在读取学习档案…</p>
           </div>
@@ -2098,9 +2250,31 @@ const EXAM_TIMELINE = [
 ];
 let _lastPctMap = { intl: 0, econ: 0, fin: 0 };
 
+const TL_START_MS = new Date('2026-12-18T00:00:00+08:00').getTime();
+const NODE_POS = [36, 64, 94];
+const SHORT_NAMES = { intl: '国金', econ: '计量', fin: '金经' };
+
+function calcTimelinePct(now, states) {
+  if (now <= TL_START_MS) return 4;
+  if (now < states[0].stMs) {
+    return Math.max(4, Math.min(NODE_POS[0], 4 + ((now - TL_START_MS) / (states[0].stMs - TL_START_MS)) * (NODE_POS[0] - 4)));
+  }
+  if (now <= states[0].enMs) return NODE_POS[0];
+  if (now < states[1].stMs) {
+    return NODE_POS[0] + ((now - states[0].enMs) / (states[1].stMs - states[0].enMs)) * (NODE_POS[1] - NODE_POS[0]);
+  }
+  if (now <= states[1].enMs) return NODE_POS[1];
+  if (now < states[2].stMs) {
+    return NODE_POS[1] + ((now - states[1].enMs) / (states[2].stMs - states[1].enMs)) * (NODE_POS[2] - NODE_POS[1]);
+  }
+  if (now <= states[2].enMs) return NODE_POS[2];
+  return 100;
+}
+
 function renderExamTimeline(pctMap) {
   if (pctMap) _lastPctMap = Object.assign({}, _lastPctMap, pctMap);
   const track = document.getElementById('examTimelineTrack');
+  const numLine = document.getElementById('examNumLine');
   const nextPill = document.getElementById('tlNextPill');
   if (!track) return;
 
@@ -2116,16 +2290,18 @@ function renderExamTimeline(pctMap) {
     return { ex, stMs, enMs, status };
   });
 
-  function fmtCdShort(stMs, enMs, status) {
-    if (status === 'done') return '✓ 已考完';
-    if (status === 'live') return '进行中';
+  function fmtCdParts(stMs, enMs, status) {
+    if (status === 'done') return { top: '状态', num: '✓', unit: '', sub: '已考完', short: '✓ 已考完' };
+    if (status === 'live') return { top: '状态', num: 'LIVE', unit: '', sub: '进行中', short: '进行中' };
     const diff = stMs - now;
     const totalMins = Math.max(1, Math.ceil(diff / 60000));
     const days = Math.floor(totalMins / 1440);
     const hrs = Math.floor((totalMins % 1440) / 60);
     const mins = totalMins % 60;
-    if (days >= 1) return `${days}天${hrs}时`;
-    return `${hrs}时${mins}分`;
+    if (days >= 1) {
+      return { top: '还剩', num: String(days), unit: '天', sub: `${hrs}小时`, short: `${days}天${hrs}时` };
+    }
+    return { top: '倒计时', num: String(hrs), unit: '时', sub: `${mins}分`, short: `${hrs}时${mins}分` };
   }
 
   if (nextPill) {
@@ -2133,8 +2309,41 @@ function renderExamTimeline(pctMap) {
       nextPill.textContent = '已全部考完';
     } else {
       const cur = states[nextIdx];
-      nextPill.textContent = `下一场 · ${fmtCdShort(cur.stMs, cur.enMs, cur.status)}`;
+      const cp = fmtCdParts(cur.stMs, cur.enMs, cur.status);
+      nextPill.textContent = `下一场 · ${cp.short}`;
     }
+  }
+
+  if (numLine) {
+    const pct = Math.max(4, Math.min(100, calcTimelinePct(now, states)));
+    const pctStr = pct.toFixed(2) + '%';
+    const nodesHtml = states.map((it, idx) => {
+      const { ex, status } = it;
+      const isNext = idx === nextIdx;
+      const cls = ['tl-nl-node'];
+      if (status === 'done') cls.push('is-done');
+      if (isNext) cls.push('is-next');
+      const md = ex.date.slice(5).replace('-', '/');
+      const shortName = SHORT_NAMES[ex.course] || ex.name;
+      return `
+        <button type="button" class="${cls.join(' ')}" style="left:${NODE_POS[idx]}%" onclick="switchView('${ex.course}')" title="点击进入${ex.name}（${md} ${ex.time} ${ex.room}）">
+          <span class="tl-nl-d">${md}</span>
+          <span class="tl-nl-dot" aria-hidden="true"></span>
+          <span class="tl-nl-l">${shortName}</span>
+        </button>
+      `;
+    }).join('');
+    numLine.innerHTML = `
+      <div class="tl-nl-track">
+        <div class="tl-nl-rail"></div>
+        <div class="tl-nl-fill" style="width:${pctStr}">
+          <span class="tl-nl-shimmer" aria-hidden="true"></span>
+        </div>
+        <span class="tl-nl-head" style="left:${pctStr}" aria-hidden="true"></span>
+        <span class="tl-nl-start" aria-hidden="true"><span>12/18</span></span>
+        ${nodesHtml}
+      </div>
+    `;
   }
 
   const parts = [];
@@ -2145,23 +2354,34 @@ function renderExamTimeline(pctMap) {
     if (status === 'done') cls.push('is-done');
     if (isNext) cls.push('is-next');
     const pct = _lastPctMap[ex.course] || 0;
-    const md = ex.date.slice(5).replace('-', '/');
+    const monthNum = parseInt(ex.date.slice(5, 7), 10);
+    const dayStr = ex.date.slice(8, 10);
     const wk = ex.weekday.replace('星期', '周');
+    const cd = fmtCdParts(stMs, enMs, status);
 
     parts.push(`
       <div class="${cls.join(' ')}">
-        <span class="tl-dot" aria-hidden="true"></span>
         <button type="button" class="tl-vbtn" onclick="switchView('${ex.course}')" title="点击进入${ex.name}复习平台（${ex.tip}）">
-          <div class="tl-r1">
-            <span class="tl-name">${ex.name}</span>
-            <span class="tl-date">${md} ${wk}</span>
-            <span class="tl-cd">${fmtCdShort(stMs, enMs, status)}</span>
+          <div class="tl-date-tile">
+            <span class="tl-dt-m">${monthNum}月</span>
+            <span class="tl-dt-d">${dayStr}</span>
+            <span class="tl-dt-w">${wk}</span>
           </div>
-          <div class="tl-r2">
-            <span class="tl-code">${ex.code}</span>
-            <span>${ex.time}</span>
-            <span class="tl-room">${ex.room}</span>
-            <span class="tl-pct">${pct}%</span>
+          <div class="tl-mid">
+            <div class="tl-r1">
+              <span class="tl-name">${ex.name}</span>
+              <span class="tl-code">${ex.code}</span>
+            </div>
+            <div class="tl-r2">
+              <span>${ex.time}</span>
+              <span class="tl-room">${ex.room}</span>
+              <span class="tl-pct">${pct}%</span>
+            </div>
+          </div>
+          <div class="tl-cd-pill">
+            <span class="tl-cd-top">${cd.top}</span>
+            <b class="tl-cd-num">${cd.num}${cd.unit ? `<small>${cd.unit}</small>` : ''}</b>
+            <span class="tl-cd-sub">${cd.sub}</span>
           </div>
         </button>
       </div>
